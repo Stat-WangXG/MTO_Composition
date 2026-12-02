@@ -12,7 +12,7 @@ The processed datasets are publicly available in [data/](data/):
 | Validation | [Validation.xlsx](data/Validation.xlsx) | 456 |
 | Test | [Test.xlsx](data/Test.xlsx) | 455 |
 
-Each file contains the original experiment split, with 16 encoded input features and three response columns (`Sethylene`, `Spropylene`, and `other`) expressed as percentages summing to 100. The `DOI` column identifies the source publication and is excluded from model inputs by the data loader.
+Each file contains the original experiment split, with 16 encoded input features and three response columns (`Sethylene`, `Spropylene`, and `other`) expressed as percentages summing to 100. The `DOI` column identifies the source publication.
 
 The repository includes modeling code and parameter settings. Raw data and raw-data curation procedures are not included.
 
