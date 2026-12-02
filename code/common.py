@@ -84,18 +84,19 @@ def load_best_params(path):
     return (alpha, params)
 
 def split_frames():
-    files = {"Train": "train.csv", "Valid": "validation.csv", "Test": "test.csv"}
+    files = {"Train": "Train.xlsx", "Valid": "Validation.xlsx", "Test": "Test.xlsx"}
     missing = [file for file in files.values() if not (DATA_DIR / file).is_file()]
     if missing:
-        raise FileNotFoundError(
-            "Datasets are not publicly distributed. Request access from the "
-            "corresponding author and place approved CSV files in data/: "
-            + ", ".join(missing)
+        raise FileNotFoundError("Missing datasets in data/: " + ", ".join(missing))
+    columns = FEATURE_COLUMNS + COMPOSITION_COLUMNS
+    frames = {
+        name: pd.read_excel(
+            DATA_DIR / file, usecols=columns, dtype=COLUMN_DTYPES, engine="openpyxl"
         )
-    frames = {name: pd.read_csv(DATA_DIR / file, dtype=COLUMN_DTYPES,
-                               float_precision="round_trip") for name, file in files.items()}
+        for name, file in files.items()
+    }
     for name, frame in frames.items():
-        if list(frame.columns) != FEATURE_COLUMNS + COMPOSITION_COLUMNS:
+        if list(frame.columns) != columns:
             raise ValueError(f"Unexpected columns in {name}")
         if not np.isfinite(frame.to_numpy(dtype=float)).all():
             raise ValueError(f"Nonfinite model inputs in {name}")

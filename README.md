@@ -4,9 +4,17 @@ Code for *Methanol-to-Olefins Product Distribution Prediction and Interpretation
 
 ## Data availability
 
-The data are available from the corresponding author upon reasonable request.
+The processed datasets are publicly available in [data/](data/):
 
-This repository contains modeling code and parameter settings, without datasets, sample-level predictions, or saved Shapley values. Raw-data curation procedures are not included.
+| Dataset | File | Samples |
+| --- | --- | ---: |
+| Training | [Train.xlsx](data/Train.xlsx) | 3,644 |
+| Validation | [Validation.xlsx](data/Validation.xlsx) | 456 |
+| Test | [Test.xlsx](data/Test.xlsx) | 455 |
+
+Each file contains the original experiment split, with 16 encoded input features and three response columns (`Sethylene`, `Spropylene`, and `other`) expressed as percentages summing to 100. The `DOI` column identifies the source publication and is excluded from model inputs by the data loader.
+
+The repository includes modeling code and parameter settings. Raw data and raw-data curation procedures are not included.
 
 ## Run
 
@@ -16,7 +24,7 @@ Python 3.13 was used. Install the dependencies from the repository root:
 python -m pip install -r code/requirements.txt
 ```
 
-After obtaining the data, create a local `data/` directory and place `train.csv`, `validation.csv`, and `test.csv` in `data/`. The required columns and numeric types are defined in `code/common.py`; responses are percentages summing to 100. Then run:
+The data loader reads the three Excel files in `data/` and selects the model columns defined in `code/common.py`. Run from the repository root:
 
 ```sh
 python code/experiments.py --stage check
